@@ -8,3 +8,5 @@ Usage: panes <?options>
 	-h, --help			                    Show this message
 	-c, --color <color1, color2, ...>     	Display specific colors
 ```
+
+i swear i once saw someone use this app but could never find it, so i just (re?)wrote it
