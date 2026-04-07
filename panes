@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+
+RESET="\e[0m"
+
+convert_color() {
+	case $1 in
+		black) return 0;;
+		red) return 1;;
+		green) return 2;;
+		yellow) return 3;;
+		blue) return 4;;
+		magenta) return 5;;
+		aqua) return 6;;
+		white) return 7;;
+		*)
+			echo "Invalid color name"
+			echo "Valid colors are: red, green, yellow, blue, magenta, aqua, white and black"
+			exit 1
+		;;
+	esac
+}
+
+
+panes() {
+	
+	line_1=""
+	line_2=""
+	line_3=""
+
+	for c in $@;do
+
+		if [[ "$c" == "-"* ]];then return;fi
+
+		convert_color $c
+
+		i=$?
+		C=$(($i+30))
+		D_FG="\e["$C"m"
+		BG="\e[$(($C+70))m"
+		FG="\e[$(($C+60))m"
+		D_BG="\e[$(($C+10))m"
+		line_1+=$FG"▃"$D_BG$FG"▃▃"$D_FG"▋"$D_BG""$RESET"   "
+		line_2+=$BG"　 "$D_BG$FG" "$RESET"   "
+		line_3+=$RESET$FG"▀▀▀"$RESET"　"
+	done
+
+	echo -e "\n  "$line_1
+	echo -e "  "$line_2
+	echo -e "  "$line_3"\n"
+}
+
+
+show_help() {
+	echo -e "Simple bash script to display your terminal color with cool looking panes\n"
+	echo -e "\e[4mUsage:\e[0m panes <?options>"
+	echo "	-h, --help				Show this message"
+	echo "	-c, --color <color1, color2, ...>	Display specific colors"
+	echo ""
+	exit 0
+}
+
+
+get_opts() {
+	while [[ "$1" ]];do
+		case $1 in
+			-h|--help)
+				show_help
+				exit 1
+			;;
+			-c|--color)
+				panes "${@:2}"
+			;;
+		esac
+		shift
+	done
+}
+
+get_opts $@
+
+# Print all if no color is specified
+if [[ "$*" != *"-c"* ]];then
+	panes red green yellow blue magenta aqua white
+fi
+
+
+
+
